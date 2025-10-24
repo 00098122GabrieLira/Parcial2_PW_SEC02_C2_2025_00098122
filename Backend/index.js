@@ -28,7 +28,7 @@ app.get("/cuenta/:id", async (req, res) => {
   try {
     const { id } = req.params;
     const jsonData = await readData();
-    const cuenta = jsonData.find((c) => c.id === id);
+    const cuenta = jsonData.find((c) => c._id === id);
 
     if (!cuenta) {
       return res.status(404).json({
@@ -58,7 +58,7 @@ app.get("/cuentasPorParametros", async (req, res) => {
     let resultados = jsonData;
 
     if (id) {
-      resultados = resultados.filter((c) => c.id === id);
+      resultados = resultados.filter((c) => c._id === id);
     }
 
     if (client) {
